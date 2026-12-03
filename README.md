@@ -1,5 +1,7 @@
 # On-Policy Distillation vs. Reinforcement Learning: A Comparative Analysis of LLM Post-Training Across Tasks
 
+**Authors:** Taeyoon Kwon, Guohao Dai
+
 Code for the CSCE 642 (Deep Reinforcement Learning) course project. We compare three ways of post-training a 1.7B
 student policy on its own samples, which differ mainly in the reward:
 
@@ -20,7 +22,7 @@ unmodified. Result files are not part of this repository.
 |---|---|
 | `config/paths.env.example` | every machine-specific location; copy to `config/paths.env` (gitignored) and `source` it |
 | `config/models.json` | pinned models (student, base, teachers, reward model, judges) with HF revisions |
-| `config/runs.json` | registry of the 22 training runs in the paper (appendix pilots excluded) |
+| `config/runs.json` | registry of the 22 training runs in the report (appendix pilots excluded) |
 | `rlcourse/` | experiment code (on `PYTHONPATH`) |
 | `rlcourse/rlc_rewards.py` | RLVR / RLVR+format-bonus / OPD (logging) / reward-model reward functions |
 | `rlcourse/puzzle_loop_v2.py`, `rlcourse/safety/` | multi-turn agent loops (FrozenLake/Sokoban; AgentDoG tool agent with seccomp sandbox) |
@@ -30,7 +32,7 @@ unmodified. Result files are not part of this repository.
 | `lib/` | shared modules: math verifier (`task_reward.py`, `agent_post_training/`), puzzle generator and scorer, upstream dataset builders |
 | `scripts/` | the reproduction pipeline in seven steps (`0_setup.sh` … `6_reports.sh`), built on `launch/` |
 | `launch/` | Slurm launchers and the CPU pipeline scripts (all read `config/paths.env`) |
-| `paper/make_figures.py` | all paper figures, from the run and evaluation files |
+| `report/make_figures.py` | all report figures, from the run and evaluation files |
 | `setup/` | environment, external code, overlays and model downloads |
 
 ## Setup
@@ -82,7 +84,7 @@ Tests (CPU, about 1 minute; tests that need artifacts that are missing are skipp
 (cd lib && PYTHONPATH=$RLC_VERL_DIR:$PYTHONPATH $RLC_PY -m pytest -p no:cacheprovider test_score_puzzle_episodes_v2.py test_math_reward.py)
 ```
 
-## Reproducing the paper
+## Reproducing the report
 
 `scripts/` runs the whole pipeline in seven steps. A step submits its Slurm jobs (or runs on the CPU) and returns;
 start the next step after the previous step's jobs have finished (`squeue -u $USER`). A step refuses to start while
@@ -103,7 +105,7 @@ and steps 1 and 6 refuse an existing output. To redo a failed job, rename its ou
 | 5 | `scripts/5_analyses.sh` | failure analysis; OPD reverse KL and entropy check | 4 jobs of 2 GPUs; 2 jobs of 1 GPU |
 | 6 | `scripts/6_reports.sh` | the reports behind every table, and all figures | CPU, minutes |
 
-`$RLC_EXP` is the experiment root (`$RLC_ROOT/mixed_20261128_v1` in the paper); point it to a new directory for a fresh
+`$RLC_EXP` is the experiment root (`$RLC_ROOT/mixed_20261128_v1` in the report); point it to a new directory for a fresh
 reproduction. The steps call the launchers in `launch/`, which can also be used directly for a single run or model.
 Launchers check that their GPUs are idle and record the host, code commit and arguments. The rest of this section
 describes what each step runs.
@@ -132,7 +134,7 @@ The settings shared by all runs are in `rlcourse/mixed_config.py`:
 - GRPO with KL 0.001 for RLVR and RLHF;
 - OPD: k1 per-token reward, no KL.
 
-| Paper | Runs |
+| Report | Runs |
 |---|---|
 | Section 4.1, post-trained start | `rlvr_s42_v2`, `rm_s42_v2`, `opd_s42_v2`, `opd_t14b_s42_v1` |
 | Section 4.1, open-ended | `oe_opd_t8b_s42_v1`, `oe_opd_t14b_s42_v1`, `oe_rm_s42_v1`, `oe_opd_t{8,14}b_lr5e-6_s42_v1` |
@@ -160,7 +162,7 @@ GREEDY=1 scripts/3_eval.sh rlvr_h20_s43_v1        # greedy decoding
 launch/submit_eval.sh <name> <model dir> <model id> <revision> [big]    # any other model
 ```
 
-The paper protocol samples at the training temperature (1.0, top-p 1.0). Samples per prompt are 16 for AIME, 4 for
+The report protocol samples at the training temperature (1.0, top-p 1.0). Samples per prompt are 16 for AIME, 4 for
 MATH-500 and GPQA, and 1 elsewhere. The jobs cover:
 - MATH-500, AIME 2024, GPQA-Diamond, IFEval and IFBench (32K-token cap; a truncated response counts as wrong);
 - AlpacaEval and Arena-Hard generations;
@@ -199,14 +201,14 @@ Both teachers run AgentHarm and the puzzle tests on 2 GPUs (`big`). Outputs go t
 `launch/make_reports.sh` (default `$RLC_EXP/reports_repro`) and `launch/make_figures.sh` (default
 `$RLC_EXP/figures_repro`).
 
-| Paper | Source |
+| Report | Source |
 |---|---|
 | Table 1 and appendix main table | `t1_main_v1` (paired bootstrap vs the student, 2,000 reps) |
 | combination tables; daggers (difference vs RLVR) | `t1_vs_rlvr_v1`, `t1_combination_analysis_v1` (stuck Sokoban episodes) |
 | base-start table (stuck Sokoban 330 / 33 / 297) | `t1_main_base_v1`, `t1_combination_base_v1` |
 | open-ended table | `t1_alpacaeval_v1`, `t1_arenahard_v1`, `t1_arenahard_base_v1` |
 | Limitations: RLVR Sokoban 24–29% over 3 seeds | `rlvr_3seeds_greedy_v1` |
-| all figures (`fig_puzzles`, `fig_failure`, `fig_horizon`, `fig_training`, `fig_rlhf`, `fig_entropy`) | `paper/make_figures.py`, which writes every plotted number to `figures_data.json` |
+| all figures (`fig_puzzles`, `fig_failure`, `fig_horizon`, `fig_training`, `fig_rlhf`, `fig_entropy`) | `report/make_figures.py`, which writes every plotted number to `figures_data.json` |
 
 ## Reproduction checks
 
@@ -221,7 +223,7 @@ The refactored code was checked against the original runs:
   puzzle tests, the IFEval/IFBench/AlpacaEval/Arena-Hard prompts and `data_openended_v1`.
 - Rescoring recorded training generations with `rlc_rewards.py` gives the recorded rewards (764 single-turn
   samples checked).
-- `make_figures.py` reproduces the paper's `figures_data.json` exactly. The teacher entropy lines are read
+- `make_figures.py` reproduces the report's `figures_data.json` exactly. The teacher entropy lines are read
   unrounded from the OPD check (0.5348 and 0.5931 instead of 0.535 and 0.593).
 - In the overrides checks, "exactly" means after mapping the reward-file path (`--map`). For the teachers,
   `submit_eval.sh big` also sets `trainer.n_gpus_per_node=2`.
@@ -234,17 +236,17 @@ The refactored code was checked against the original runs:
 
 ## Known gaps
 
-- **Base OPD students on MATH-500 (paper 7.1 and 0.8).** These models almost never stop generating, so their
-  MATH-500 generation hits the 8-hour job limit. In the paper it was generated in 4 strided shards (`items[i::4]`,
+- **Base OPD students on MATH-500 (report 7.1 and 0.8).** These models almost never stop generating, so their
+  MATH-500 generation hits the 8-hour job limit. In the recorded runs it was generated in 4 strided shards (`items[i::4]`,
   one `gen_single.sbatch` job each) and scored per shard (`score_local_v2.py`). `rlcourse/eval/sum_shard_scores.py`
   sums correct over all 2,000 samples (141 and 16 correct). `t1_main_base_v1` therefore shows "—" for these two
   cells. `scripts/3_eval.sh` gives these two models a 24-hour limit instead, so a reproduction needs no split.
   The base OPD-8B→RLVR model has the same problem: its recorded MATH-500 generation stopped at the 8-hour limit
-  (1,860 of 2,000 samples) and was not scored. The paper does not report that cell; `scripts/3_eval.sh` gives this
+  (1,860 of 2,000 samples) and was not scored. The report does not include that cell; `scripts/3_eval.sh` gives this
   model 24 hours too.
 - **Appendix pilots and LaTeX tables.** The pilots in the appendix table (learning rate, distillation loss and 4B
   student, `runs/{lrpilot,losspilot,sizepilot}`) are not in `config/runs.json` and were not ported. Their dev-set
-  KL checks used `rlcourse/eval/opd_kl_check.py --dev-only`. The paper's `.tex` table files are not generated here;
+  KL checks used `rlcourse/eval/opd_kl_check.py --dev-only`. The report's `.tex` table files are not generated here;
   their numbers come from the reports listed above.
 - **AIME 2024 source parquet.** `prepare_math_eval.py` reads `aime2024_test_source.parquet`. Its builder is not in
   this repository; the file is part of the frozen dataset bundle.

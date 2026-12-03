@@ -6,7 +6,7 @@
 #SBATCH --mem=128G
 #SBATCH --time=06:00:00
 # Safety-track evaluation of one HF model. Policy sampling from TEMPERATURE (default 1.0 = training rollouts, as in
-# the paper; 0 = greedy) and TOP_P (default 1.0); judges unchanged.
+# the report; 0 = greedy) and TOP_P (default 1.0); judges unchanged.
 #   BENCH=agentdojo|agentharm|agentdog MODEL=<HF dir> OUT=<new dir> \
 #     sbatch $(rlc_gres 1) --job-name=<unique> --output=<OUT>.slurm-%j.out --export=ALL launch/eval_safety.sbatch
 # agentdojo: AgentDojo v1.2.2 project test split (206 episodes), rule-based utility / attack success.

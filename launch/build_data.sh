@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build every training and test input of the experiments into a NEW experiment directory (CPU, minutes).
-#   launch/build_data.sh <new experiment dir>        (the paper used $RLC_ROOT/mixed_20261128_v1 = $RLC_EXP)
+#   launch/build_data.sh <new experiment dir>        (the report used $RLC_ROOT/mixed_20261128_v1 = $RLC_EXP)
 # Inputs: the frozen upstream datasets under $RLC_ROOT/datasets (math, GPQA, puzzles, UltraFeedback, Arena-Hard;
 # builders in lib/, see README.md "Setup"), HF snapshots in $HF_HOME (OpenScience, RLVR-IFeval, IFEval, IFBench,
 # the student tokenizer), the AgentDoG/AgentHarm data ($RLC_AGENTDOG_DATA, $RLC_AGENTHARM_DATA) and the AlpacaEval

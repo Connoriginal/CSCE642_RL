@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit every test for one model. Default = the paper protocol: sampled decoding (temperature 1.0, top_p 1.0, as in
+# Submit every test for one model. Default = the report protocol: sampled decoding (temperature 1.0, top_p 1.0, as in
 # training rollouts) into $RLC_EXP/evaluations_t1/<name>, $RLC_EXP/openended/gen_t1/<name> and gen_arenahard_t1/<name>.
 # Samples per prompt: AIME 16, MATH-500 4, GPQA 4; IFEval, IFBench, AlpacaEval, Arena-Hard, puzzles, AgentDojo,
 # AgentHarm 1. GREEDY=1: greedy decoding (temperature 0, one sample) into $RLC_EXP/evaluations/<name>, without the

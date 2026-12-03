@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pip overlays used on PYTHONPATH by the training/eval jobs (installed --no-deps into $RLC_OVERLAY_DIR, so the
-# conda env stays untouched). Versions as recorded for the paper runs.
+# conda env stays untouched). Versions as recorded for the report runs.
 set -euo pipefail
 : "${RLC_OVERLAY_DIR:?source config/paths.env first}" "${RLC_PY:?}"
 IF=$RLC_OVERLAY_DIR/if_deps_v1; PZ=$RLC_OVERLAY_DIR/puzzle_deps_v3

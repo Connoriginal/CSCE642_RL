@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit one paper run from config/runs.json: write its overrides, train on 4 GPUs (launch/train.sbatch), then export
+# Submit one report run from config/runs.json: write its overrides, train on 4 GPUs (launch/train.sbatch), then export
 # the step-250 checkpoint to $RLC_EXP/exports/<run> (launch/export_hf.sbatch).
 #   launch/submit_train.sh <run_name> [--after <job id>] [--time HH:MM:SS]
 # A run that starts from another run's export (init "export:<run>") needs that export first: pass the export job id

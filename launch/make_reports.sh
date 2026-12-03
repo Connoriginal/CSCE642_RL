@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuild the result reports behind the paper's tables from scored evaluations and judgments (CPU, minutes).
+# Rebuild the result reports behind the report's tables from scored evaluations and judgments (CPU, minutes).
 #   launch/make_reports.sh [OUT_DIR]     (default $RLC_EXP/reports_repro; refuses to overwrite an existing report)
 # Inputs: $RLC_EXP/evaluations_t1/<model> (scored, launch/score_eval.sh), $RLC_EXP/evaluations/<run> (greedy, seeds),
 # $RLC_EXP/openended/judge_t1 (AlpacaEval) and judge_arenahard_ds_t1 (Arena-Hard).

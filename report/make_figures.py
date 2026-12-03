@@ -1,4 +1,4 @@
-"""Paper figures for final_v4. Every number is read from the evaluation / training files (no hard-coded results).
+"""Report figures for final_v4. Every number is read from the evaluation / training files (no hard-coded results).
 
 Usage: launch/make_figures.sh <out_dir>   ($RLC_PLOT_PY make_figures.py <out_dir>; reads $RLC_EXP)
 Colors: dataviz reference categorical palette (light), fixed per method across all figures; neutral grays for the

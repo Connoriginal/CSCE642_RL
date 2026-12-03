@@ -2,7 +2,7 @@
 # Overrides for a verl val-only run of the frozen puzzle tests with the training loop (rlcourse_puzzle_v2), 1 GPU.
 #   launch/puzzle_eval_overrides.sh <model_dir> <run_dir> <out_json> [temperature]
 # Greedy without a 4th argument; with T > 0 validation samples with temperature T, top_p 1.0, one sample per map
-# (the paper uses T = 1.0). Eval response budget 4096 for all horizons and models (horizon 40 needs more than the
+# (the report uses T = 1.0). Eval response budget 4096 for all horizons and models (horizon 40 needs more than the
 # 2048 training budget).
 set -euo pipefail
 source "$RLC_REPO/launch/common.sh"

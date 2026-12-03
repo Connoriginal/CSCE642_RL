@@ -1,6 +1,6 @@
 #!/bin/bash
 # Step 6 (CPU, minutes), after step 5 finished: merge the failure-analysis shards, then write the result reports
-# behind the paper's tables and all figures.
+# behind the report's tables and all figures.
 #   scripts/6_reports.sh [reports dir] [figures dir]   (defaults $RLC_EXP/reports_repro, $RLC_EXP/figures_repro)
 set -euo pipefail
 source "$(dirname "$0")/common.sh"

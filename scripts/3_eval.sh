@@ -1,6 +1,6 @@
 #!/bin/bash
-# Step 3: submit the test generations (launch/submit_eval.sh) for every model of the paper, after step 2 finished.
-# Default: sampled evaluation (paper protocol) of the student, both teachers, the base student and every run except
+# Step 3: submit the test generations (launch/submit_eval.sh) for every model of the report, after step 2 finished.
+# Default: sampled evaluation (report protocol) of the student, both teachers, the base student and every run except
 # the RLVR seeds 43/44, then greedy evaluation of the three RLVR seeds (Limitations). Models whose evaluation
 # directory exists are skipped; runs whose export is missing are skipped with a message.
 #   scripts/3_eval.sh                  everything

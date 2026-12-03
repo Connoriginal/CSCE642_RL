@@ -1,4 +1,4 @@
-"""Verl overrides for one paper run, from config/runs.json + config/models.json (never launches anything).
+"""Verl overrides for one report run, from config/runs.json + config/models.json (never launches anything).
 
     python rlcourse/run_config.py <run_name> --out <overrides.json> [--validate]
     python rlcourse/run_config.py <run_name> --compare <recorded overrides.json> [--map OLD=NEW ...]

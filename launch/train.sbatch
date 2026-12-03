@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=56
 #SBATCH --mem=480G
 # One verl run (training, or a val-only puzzle evaluation) on the allocated GPUs (4 for training). Use launch/submit_train.sh for the
-# paper runs; it writes the overrides from config/runs.json and submits this script.
+# report runs; it writes the overrides from config/runs.json and submits this script.
 #   RUN_DIR=<new dir> OVERRIDES=<overrides.json> METHOD=<rlvr|opd|rm|puzzle_eval> \
 #     sbatch $(rlc_gres 4) --time=HH:MM:SS --job-name=<name> --output=<RUN_DIR>.slurm-%j.out --export=ALL launch/train.sbatch
 # Hydra writes outputs/<date>/ into the job's working directory: submit with --chdir outside the repo.

@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=14
 #SBATCH --mem=120G
 # Test generation for one single-turn benchmark with one model (rlcourse/eval/gen_vllm.py; non-thinking, 32K cap).
-# TEMPERATURE (default 1.0 = training rollouts, as in the paper; 0 = greedy), TOP_P (default 1.0),
+# TEMPERATURE (default 1.0 = training rollouts, as in the report; 0 = greedy), TOP_P (default 1.0),
 # SAMPLES per prompt (default 1).
 #   MODEL=<HF dir> MODEL_ID=<label> REVISION=<rev or export id> INPUT=<eval jsonl> OUT=<new dir> \
 #     sbatch $(rlc_gres 1) --time=HH:MM:SS --job-name=<name> --output=<OUT>.slurm-%j.out --export=ALL launch/gen_single.sbatch

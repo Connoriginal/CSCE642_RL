@@ -1,7 +1,7 @@
 #!/bin/bash
 # Step 5, after step 4 finished: the failure analysis (Figure fig_failure; 60 failed items per model and test, judged
 # by DeepSeek-V4-Flash in 4 shards of 2 GPUs, ~15 min each) and the OPD reverse-KL / entropy checks on open-ended
-# prompts (Section 4.1, fig_entropy; 1 GPU, ~10 min each). Outputs use the paper's names under $RLC_EXP/reports and
+# prompts (Section 4.1, fig_entropy; 1 GPU, ~10 min each). Outputs use the report's names under $RLC_EXP/reports and
 # are never overwritten.
 #   scripts/5_analyses.sh
 set -euo pipefail

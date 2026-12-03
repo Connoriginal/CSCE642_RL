@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=14
 #SBATCH --mem=160G
 # OPD check on open-ended prompts (rlcourse/eval/opd_kl_check.py): reverse KL of each student to each teacher on the
-# student's own samples, and student entropy (paper: KL 0.525 -> 0.450, entropy 0.424 -> 0.68-0.79).
+# student's own samples, and student entropy (report: KL 0.525 -> 0.450, entropy 0.424 -> 0.68-0.79).
 #   OUT=<new dir> [STUDENTS="label=dir ..."] [TEACHERS="label=dir ..."] \
 #     sbatch $(rlc_gres 1) --time=HH:MM:SS --job-name=<n> --output=<OUT>.slurm-%j.out --export=ALL launch/opd_kl_check.sbatch
 set -euo pipefail

@@ -1,5 +1,5 @@
 # Sourced by scripts/*.sh, never run: loads config/paths.env (unless the calling shell already did) and the launcher helpers, and defines the model lists
-# of the paper.
+# of the report.
 SCRIPTS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 if [ -z "${RLC_REPO:-}" ]; then   # not sourced yet by the calling shell
   test -f "$SCRIPTS_DIR/../config/paths.env" || { echo "config/paths.env missing: copy config/paths.env.example and fill it in" >&2; exit 1; }

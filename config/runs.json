@@ -1,0 +1,28 @@
+{
+  "_doc": "Every training run in the paper. Fields: dir (under $RLC_EXP), method (rlvr|opd|rm, see rlcourse/mixed_config.py), init (student | base | export:<run>, i.e. the step-250 HF export of another run), teacher (teacher_8b|teacher_14b, OPD only), data (dataset dir under $RLC_EXP), optional seed, lr, reward_fn, joint_coef (OPD + task reward with distillation loss weight). rlcourse/run_config.py turns an entry into verl overrides.",
+
+  "rlvr_s42_v2":             {"dir": "runs", "method": "rlvr", "init": "student", "data": "data_v1", "paper": "RLVR (post-trained start)"},
+  "rm_s42_v2":               {"dir": "runs", "method": "rm",   "init": "student", "data": "data_v1", "paper": "RLHF (post-trained start)"},
+  "opd_s42_v2":              {"dir": "runs", "method": "opd",  "init": "student", "teacher": "teacher_8b",  "data": "data_v1", "paper": "OPD-8B"},
+  "opd_t14b_s42_v1":         {"dir": "runs", "method": "opd",  "init": "student", "teacher": "teacher_14b", "data": "data_v1", "paper": "OPD-14B"},
+  "rlvr2opd_t14b_s42_v1":    {"dir": "runs", "method": "opd",  "init": "export:rlvr_s42_v2", "teacher": "teacher_14b", "data": "data_v1", "paper": "RLVR->OPD-14B"},
+  "rlvr2opd_t8b_s42_v1":     {"dir": "runs", "method": "opd",  "init": "export:rlvr_s42_v2", "teacher": "teacher_8b",  "data": "data_v1", "paper": "RLVR->OPD-8B (appendix)"},
+  "opdtask_l01_t14b_s42_v1": {"dir": "runs", "method": "opd",  "init": "student", "teacher": "teacher_14b", "data": "data_v1", "joint_coef": 0.1, "paper": "Joint-14B (post-trained start)"},
+  "opdtask_l01_t8b_s42_v1":  {"dir": "runs", "method": "opd",  "init": "student", "teacher": "teacher_8b",  "data": "data_v1", "joint_coef": 0.1, "paper": "Joint-8B (appendix)"},
+  "rlvr_h20_s43_v1":         {"dir": "runs", "method": "rlvr", "init": "student", "data": "data_v1", "seed": 43, "paper": "RLVR seed 43 (limitations)"},
+  "rlvr_h20_s44_v1":         {"dir": "runs", "method": "rlvr", "init": "student", "data": "data_v1", "seed": 44, "paper": "RLVR seed 44 (limitations)"},
+
+  "oe_opd_t8b_s42_v1":         {"dir": "runs", "method": "opd", "init": "student", "teacher": "teacher_8b",  "data": "data_openended_v1", "paper": "open-ended OPD-8B"},
+  "oe_opd_t14b_s42_v1":        {"dir": "runs", "method": "opd", "init": "student", "teacher": "teacher_14b", "data": "data_openended_v1", "paper": "open-ended OPD-14B"},
+  "oe_opd_t8b_lr5e-6_s42_v1":  {"dir": "runs", "method": "opd", "init": "student", "teacher": "teacher_8b",  "data": "data_openended_v1", "lr": "5e-6", "paper": "open-ended OPD-8B, 5x lr"},
+  "oe_opd_t14b_lr5e-6_s42_v1": {"dir": "runs", "method": "opd", "init": "student", "teacher": "teacher_14b", "data": "data_openended_v1", "lr": "5e-6", "paper": "open-ended OPD-14B, 5x lr"},
+  "oe_rm_s42_v1":              {"dir": "runs", "method": "rm",  "init": "student", "data": "data_openended_v1", "paper": "open-ended RLHF"},
+
+  "base_rlvr_fmt_s42_v1":       {"dir": "runs/base", "method": "rlvr", "init": "base", "data": "data_v1", "reward_fn": "compute_score_rlvr_fmt", "paper": "RLVR (base start)"},
+  "base_rm_s42_v1":             {"dir": "runs/base", "method": "rm",   "init": "base", "data": "data_v1", "paper": "RLHF (base start)"},
+  "base_opd_t8b_s42_v1":        {"dir": "runs/base", "method": "opd",  "init": "base", "teacher": "teacher_8b",  "data": "data_v1", "paper": "OPD-8B (base start)"},
+  "base_opd_t14b_s42_v1":       {"dir": "runs/base", "method": "opd",  "init": "base", "teacher": "teacher_14b", "data": "data_v1", "paper": "OPD-14B (base start)"},
+  "base_opd_t14b2rlvr_s42_v1":  {"dir": "runs/base", "method": "rlvr", "init": "export:base_opd_t14b_s42_v1", "data": "data_v1", "reward_fn": "compute_score_rlvr_fmt", "paper": "OPD-14B->RLVR (base start)"},
+  "base_opd_t8b2rlvr_s42_v1":   {"dir": "runs/base", "method": "rlvr", "init": "export:base_opd_t8b_s42_v1",  "data": "data_v1", "reward_fn": "compute_score_rlvr_fmt", "paper": "OPD-8B->RLVR (base start)"},
+  "base_joint_l01_t14b_s42_v1": {"dir": "runs/base", "method": "opd",  "init": "base", "teacher": "teacher_14b", "data": "data_v1", "joint_coef": 0.1, "reward_fn": "compute_score_rlvr_fmt", "paper": "Joint-14B (base start)"}
+}

@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Machine-specific paths (template: config/paths.env.example)
+config/paths.env
+
+# lib/ holds this project's shared Python modules (the Python template above ignores lib/)
+!/lib/

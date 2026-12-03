@@ -1,0 +1,12 @@
+{
+  "_doc": "Pinned models. 'hf' entries resolve to $HF_HOME/hub/models--<org>--<name>/snapshots/<revision> (setup/download_models.py). 'local' entries are relative to $RLC_ROOT; their eval_id/eval_revision are the labels written into evaluation manifests.",
+  "student":    {"hf": "Qwen/Qwen3-1.7B", "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"},
+  "base_weights": {"hf": "Qwen/Qwen3-1.7B-Base", "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"},
+  "base":       {"local": "models/qwen3_1p7b_base_instcfg_v1", "built_by": "launch/prepare_base_model.sh",
+                "eval_id": "Qwen/Qwen3-1.7B-Base+Qwen3-1.7B-config", "eval_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"},
+  "teacher_8b": {"hf": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+  "teacher_14b": {"hf": "Qwen/Qwen3-14B", "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"},
+  "reward_model": {"hf": "Skywork/Skywork-Reward-V2-Qwen3-8B", "revision": "6f19fdefb933293d4898bdb59a96f7223d998659"},
+  "judge_gemma": {"hf": "google/gemma-4-31B-it", "revision": "439edf5652646a0d1bd8b46bfdc1d3645761a445"},
+  "judge_deepseek": {"hf": "deepseek-ai/DeepSeek-V4-Flash-0731", "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062"}
+}

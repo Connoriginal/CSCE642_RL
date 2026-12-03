@@ -1,0 +1,14 @@
+# Figures env (RLC_PLOT_PY), Python 3.12.3
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.9.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+pypdf==5.1.0
+pypdfium2==4.30.0
+python-dateutil==4.0.0
+tzdata==2026.6

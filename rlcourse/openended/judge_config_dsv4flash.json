@@ -1,0 +1,18 @@
+{
+  "model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "served_model_name": "judge",
+  "note": "Sampling and server settings copied from src/safety_aware/configs/independent_judge_dsv4flash_v3.json (validated there as an independent judge); only the prompts differ (Arena-Hard v2.0 official).",
+  "chat_template_kwargs": {"reasoning_effort": "high"},
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_model_len": 131072,
+  "max_completion_tokens": 32768,
+  "concurrency": 64,
+  "timeout_seconds": 1800,
+  "server_tensor_parallel_size": 2,
+  "server_max_num_seqs": 64,
+  "server_args": ["--reasoning-parser", "deepseek_v4", "--tokenizer-mode", "deepseek_v4", "--kv-cache-dtype", "fp8",
+                  "--language-model-only", "--default-chat-template-kwargs", "{\"reasoning_effort\":\"high\"}"]
+}
